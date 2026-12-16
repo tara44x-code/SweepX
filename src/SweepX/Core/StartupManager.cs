@@ -11,8 +11,8 @@ public sealed class StartupEntry : ObservableObject
     public required string Name { get; init; }
     public required string Command { get; init; }
     public required string Location { get; init; }
-    internal required RegistryKey Hive { get; init; }
-    internal required string ApprovedKey { get; init; }
+    public required RegistryKey Hive { get; init; }
+    public required string ApprovedKey { get; init; }
 
     private bool _enabled;
     public bool Enabled
