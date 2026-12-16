@@ -296,6 +296,9 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
             Check("UI scan completed", scan.IsCompleted && !scan.IsFaulted, scan.Exception?.ToString());
             Check("UI shows a total", w.StatFound.Text != "—", w.StatFound.Text);
             Out.AppendLine($"   UI status: {w.HomeStatus.Text}");
+            Pump(500);
+            var first = (CleanItem)w.SysList.Items[0];
+            Check("UI item has scan result", first.Bytes >= 0, first.ResultText);
             Check("system list populated", w.SysList.Items.Count > 10, w.SysList.Items.Count.ToString());
             Check("home page visible at end", w.PageHome.Visibility == Visibility.Visible);
 

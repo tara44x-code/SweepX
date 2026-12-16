@@ -46,7 +46,7 @@ public abstract class CleanItem : ObservableObject
     private string? _status;
     public string? Status { get => _status; set { if (Set(ref _status, value)) OnPropertyChanged(nameof(ResultText)); } }
 
-    public string ResultText => Status ?? (Bytes < 0 ? "—" : Count == 0 && Bytes == 0 ? "نظيف ✓" : $"{Fmt.Bytes(Bytes)} • {Count} عنصر");
+    public string ResultText => Status ?? (Bytes < 0 ? "—" : Count == 0 && Bytes == 0 ? "نظيف ✓" : $"{Fmt.Ui(Bytes)} • {Count} عنصر");
 
     public void Scan(CancellationToken ct)
     {

@@ -131,7 +131,7 @@
                             </Grid.ColumnDefinitions>
 
                             <!-- big neon broom button -->
-                            <Button x:Name="BigScan" Click="Scan_Click" Cursor="Hand" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="فحص ذكي">
+                            <Button x:Name="BigScan" Click="Scan_Click" Cursor="Hand" Foreground="{StaticResource TextMain}" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="فحص ذكي">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <ContentPresenter/>

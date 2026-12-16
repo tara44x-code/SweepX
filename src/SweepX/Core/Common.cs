@@ -9,7 +9,15 @@ public abstract class ObservableObject : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     protected void OnPropertyChanged([CallerMemberName] string? name = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    {
+        var handler = PropertyChanged;
+        if (handler == null) return;
+        var args = new PropertyChangedEventArgs(name);
+        // always notify on the UI thread (scans run on worker threads)
+        var d = System.Windows.Application.Current?.Dispatcher;
+        if (d == null || d.CheckAccess()) handler(this, args);
+        else d.BeginInvoke(() => handler(this, args));
+    }
 
     protected bool Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
     {
@@ -31,6 +39,9 @@ public static class Fmt
         while (v >= 1024 && i < u.Length - 1) { v /= 1024; i++; }
         return i == 0 ? $"{b} {u[0]}" : $"{v:0.##} {u[i]}";
     }
+
+    /// <summary>Size for display inside right-to-left Arabic text (keeps "1.5 GB" in order).</summary>
+    public static string Ui(long b) => "\u202A" + Bytes(b) + "\u202C";
 }
 
 public static class Shell

@@ -208,13 +208,13 @@ public partial class MainWindow : Window
                 if (item.Bytes > 0) total += item.Bytes;
                 files += item.Count;
                 HomeProgress.Value = (n + 1) * 100.0 / items.Count;
-                StatFound.Text = Fmt.Bytes(total);
+                StatFound.Text = Fmt.Ui(total);
             }
             StatFoundSub.Text = $"{files} عنصر في {items.Count} قسم";
-            HomeStatus.Text = $"اكتمل الفحص: {Fmt.Bytes(total)} قابلة للتنظيف";
-            BigText.Text = Fmt.Bytes(total);
+            HomeStatus.Text = $"اكتمل الفحص: {Fmt.Ui(total)} قابلة للتنظيف";
+            BigText.Text = Fmt.Ui(total);
             BigSub.Text = "اضغط «تنظيف الآن»";
-            Log.Write($"فحص: {Fmt.Bytes(total)} في {files} عنصر");
+            Log.Write($"فحص: {Fmt.Ui(total)} في {files} عنصر");
         }
         catch (OperationCanceledException)
         {
@@ -287,16 +287,16 @@ public partial class MainWindow : Window
         catch (OperationCanceledException) { report.Note("أُوقف التنظيف من قبل المستخدم"); }
         finally { SetBusy(false); }
 
-        string summary = $"تم تحرير {Fmt.Bytes(report.FreedBytes)} • حُذف {report.Deleted} عنصر";
+        string summary = $"تم تحرير {Fmt.Ui(report.FreedBytes)} • حُذف {report.Deleted} عنصر";
         if (report.Skipped > 0) summary += $" • تُخطّي {report.Skipped} (مستخدم حالياً)";
         Log.Write("✓ " + summary);
         HomeStatus.Text = summary;
-        StatLast.Text = Fmt.Bytes(report.FreedBytes);
+        StatLast.Text = Fmt.Ui(report.FreedBytes);
         StatLastSub.Text = $"{DateTime.Now:yyyy/MM/dd HH:mm} — {report.Deleted} عنصر";
         StatFound.Text = "0 B";
         StatFoundSub.Text = "الجهاز نظيف ✨";
         BigText.Text = "✨ نظيف";
-        BigSub.Text = Fmt.Bytes(report.FreedBytes) + " تحررت";
+        BigSub.Text = Fmt.Ui(report.FreedBytes) + " تحررت";
     }
 
     private static void CloseProcesses(IEnumerable<string> names)
