@@ -33,6 +33,14 @@
         <DropShadowEffect x:Key="GlowMagenta" Color="{StaticResource MagentaColor}" BlurRadius="18" ShadowDepth="0" Opacity="0.85"/>
         <DropShadowEffect x:Key="GlowSoft" Color="{StaticResource PurpleColor}" BlurRadius="24" ShadowDepth="0" Opacity="0.35"/>
 
+        <SolidColorBrush x:Key="CyanTint" Color="#1400F0FF"/>
+        <SolidColorBrush x:Key="CyanTint2" Color="#1F00F0FF"/>
+        <SolidColorBrush x:Key="CyanTint3" Color="#3300F0FF"/>
+        <SolidColorBrush x:Key="MagentaTint" Color="#14FF2BD6"/>
+        <SolidColorBrush x:Key="MagentaTint3" Color="#33FF2BD6"/>
+        <DropShadowEffect x:Key="GlowFrame" Color="{StaticResource PurpleColor}" BlurRadius="16" ShadowDepth="0" Opacity="0.9"/>
+        <Thickness x:Key="FrameThickness">1.5</Thickness>
+
         <FontFamily x:Key="Icons">Segoe MDL2 Assets</FontFamily>
 
         <!-- ═══════════ Card ═══════════ -->
@@ -47,8 +55,8 @@
         <!-- ═══════════ Neon button ═══════════ -->
         <Style x:Key="NeonButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Cyan}"/>
-            <Setter Property="Background" Value="#1400F0FF"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Cyan}"/>
+            <Setter Property="Background" Value="{DynamicResource CyanTint}"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Padding" Value="22,10"/>
@@ -62,11 +70,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="b" Property="Effect">
-                                    <Setter.Value>
-                                        <DropShadowEffect Color="{StaticResource CyanColor}" BlurRadius="20" ShadowDepth="0" Opacity="0.9"/>
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="b" Property="Effect" Value="{DynamicResource GlowCyan}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="b" Property="Opacity" Value="0.75"/>
@@ -81,12 +85,12 @@
         </Style>
 
         <Style x:Key="NeonButtonMagenta" TargetType="Button" BasedOn="{StaticResource NeonButton}">
-            <Setter Property="BorderBrush" Value="{StaticResource Magenta}"/>
-            <Setter Property="Background" Value="#14FF2BD6"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Magenta}"/>
+            <Setter Property="Background" Value="{DynamicResource MagentaTint}"/>
         </Style>
 
         <Style x:Key="NeonButtonFilled" TargetType="Button" BasedOn="{StaticResource NeonButton}">
-            <Setter Property="Background" Value="{StaticResource NeonGradient}"/>
+            <Setter Property="Background" Value="{DynamicResource NeonGradient}"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Foreground" Value="#08081A"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -126,7 +130,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="b" Background="Transparent" CornerRadius="10" Padding="14,11">
+                        <Border x:Name="b" Background="Transparent" CornerRadius="10" Padding="14,9">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="4"/>
@@ -145,11 +149,11 @@
                                 <Setter TargetName="b" Property="Background" Value="#14FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="b" Property="Background" Value="#1F00F0FF"/>
-                                <Setter TargetName="bar" Property="Background" Value="{StaticResource Cyan}"/>
-                                <Setter TargetName="bar" Property="Effect" Value="{StaticResource GlowCyan}"/>
-                                <Setter TargetName="ic" Property="Foreground" Value="{StaticResource Cyan}"/>
-                                <Setter TargetName="ic" Property="Effect" Value="{StaticResource GlowCyan}"/>
+                                <Setter TargetName="b" Property="Background" Value="{DynamicResource CyanTint2}"/>
+                                <Setter TargetName="bar" Property="Background" Value="{DynamicResource Cyan}"/>
+                                <Setter TargetName="bar" Property="Effect" Value="{DynamicResource GlowCyan}"/>
+                                <Setter TargetName="ic" Property="Foreground" Value="{DynamicResource Cyan}"/>
+                                <Setter TargetName="ic" Property="Effect" Value="{DynamicResource GlowCyan}"/>
                                 <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -178,11 +182,11 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="track" Property="Background" Value="#3300F0FF"/>
-                                <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Cyan}"/>
+                                <Setter TargetName="track" Property="Background" Value="{DynamicResource CyanTint3}"/>
+                                <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource Cyan}"/>
                                 <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
-                                <Setter TargetName="knob" Property="Fill" Value="{StaticResource Cyan}"/>
-                                <Setter TargetName="knob" Property="Effect" Value="{StaticResource GlowCyan}"/>
+                                <Setter TargetName="knob" Property="Fill" Value="{DynamicResource Cyan}"/>
+                                <Setter TargetName="knob" Property="Effect" Value="{DynamicResource GlowCyan}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.4"/>
@@ -210,11 +214,11 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="track" Property="Background" Value="#33FF2BD6"/>
-                                <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Magenta}"/>
+                                <Setter TargetName="track" Property="Background" Value="{DynamicResource MagentaTint3}"/>
+                                <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource Magenta}"/>
                                 <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
-                                <Setter TargetName="knob" Property="Fill" Value="{StaticResource Magenta}"/>
-                                <Setter TargetName="knob" Property="Effect" Value="{StaticResource GlowMagenta}"/>
+                                <Setter TargetName="knob" Property="Fill" Value="{DynamicResource Magenta}"/>
+                                <Setter TargetName="knob" Property="Effect" Value="{DynamicResource GlowMagenta}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.4"/>
@@ -234,7 +238,7 @@
                         <Grid>
                             <Border x:Name="PART_Track" CornerRadius="4" Background="#22224A"/>
                             <Border x:Name="PART_Indicator" CornerRadius="4" HorizontalAlignment="Left"
-                                    Background="{StaticResource NeonGradient}" Effect="{StaticResource GlowCyan}"/>
+                                    Background="{DynamicResource NeonGradient}" Effect="{DynamicResource GlowCyan}"/>
                         </Grid>
                     </ControlTemplate>
                 </Setter.Value>

@@ -54,6 +54,9 @@ public sealed class AppSettings
     public Dictionary<string, bool> Checked { get; set; } = new();
     public bool RestorePointBeforeSystemChanges { get; set; } = true;
     public bool AutoCloseBrowsers { get; set; } = false;
+    public bool AutoScanUsb { get; set; } = true;
+    public bool ShowIntro { get; set; } = true;
+    public ThemeSettings Theme { get; set; } = new();
 
     private static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SweepX", "settings.json");
 

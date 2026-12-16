@@ -26,7 +26,7 @@ internal static class Native
     public static extern uint DnsFlushResolverCache();
 
     /// <summary>Shell APIs are safest on an STA thread.</summary>
-    private static T Sta<T>(Func<T> f)
+    public static T Sta<T>(Func<T> f)
     {
         T result = default!;
         Exception? error = null;

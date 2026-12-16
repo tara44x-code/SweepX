@@ -28,8 +28,25 @@ public partial class App : Application
             ex.Handled = true;
         };
 
-        var w = new MainWindow();
-        MainWindow = w;
-        w.Show();
+        var settings = AppSettings.Load();
+        Theme.Apply(settings.Theme);
+
+        void ShowMain()
+        {
+            var w = new MainWindow();
+            MainWindow = w;
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
+            w.Show();
+            w.Activate();
+        }
+
+        if (settings.ShowIntro)
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown; // the splash must not end the app
+            var splash = new SplashWindow();
+            splash.Closed += (_, _) => ShowMain();
+            splash.Show();
+        }
+        else ShowMain();
     }
 }

@@ -11,7 +11,7 @@ namespace SweepX;
 /// Everything happens inside a private sandbox folder, except the optional Windows Update
 /// round-trip (--wu) which disables then restores updates.
 /// </summary>
-public static class SelfTest
+public static partial class SelfTest
 {
     private static readonly StringBuilder Out = new();
     private static int _fail, _pass;
@@ -278,12 +278,14 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
             });
         }
 
+        FeatureTests(sandbox);
+
         Section("User interface loads", () =>
         {
             var w = new MainWindow();
             w.Show();
             Pump(1500);
-            foreach (var nav in new[] { w.NavClean, w.NavBrowsers, w.NavUpdate, w.NavStartup, w.NavPrivacy, w.NavLog, w.NavHome })
+            foreach (var nav in new[] { w.NavClean, w.NavBrowsers, w.NavShield, w.NavFinder, w.NavUpdate, w.NavStartup, w.NavPrivacy, w.NavLog, w.NavHome })
             {
                 nav.IsChecked = true;
                 Pump(300);
@@ -303,28 +305,44 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
             Check("system list populated", w.SysList.Items.Count > 10, w.SysList.Items.Count.ToString());
             Check("home page visible at end", w.PageHome.Visibility == Visibility.Visible);
 
+            // populate shield + finder pages with the sandbox data
+            if (_lastThreats != null) w.ShowThreats(_lastThreats, "⚠ لگينا 4 عنصر (3 خطير) — مثال من الفحص التجريبي");
+            if (_corpus != null)
+            {
+                w.SetFindRoots(new List<string> { _corpus }, "مجلد الاختبار");
+                w.FindBox.Text = "الايجار";
+                var find = w.FindAsync();
+                var lim = DateTime.Now.AddSeconds(60);
+                while (!find.IsCompleted && DateTime.Now < lim) Pump(200);
+                Pump(400);
+                Check("UI finder found the docx", w.FindList.Items.Count >= 1, w.FindList.Items.Count.ToString());
+                w.FindBox.Text = "عقد";
+            }
+
             // screenshots of each page, for visual review
             string shots = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(reportPath))!, "screens");
             Directory.CreateDirectory(shots);
             var pages = new (System.Windows.Controls.RadioButton Nav, string Name)[]
             {
-                (w.NavHome, "1-home"), (w.NavClean, "2-system"), (w.NavBrowsers, "3-browsers"),
-                (w.NavUpdate, "4-updates"), (w.NavStartup, "5-startup"), (w.NavPrivacy, "6-privacy"), (w.NavLog, "7-settings"),
+                (w.NavHome, "1-home"), (w.NavClean, "2-system"), (w.NavBrowsers, "3-browsers"), (w.NavShield, "4-shield"),
+                (w.NavFinder, "5-finder"), (w.NavUpdate, "6-updates"), (w.NavStartup, "7-startup"), (w.NavPrivacy, "8-privacy"), (w.NavLog, "9-settings"),
             };
             foreach (var (nav, name) in pages)
             {
                 nav.IsChecked = true;
                 Pump(500);
-                var root = (FrameworkElement)w.Content;
-                var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(
-                    (int)root.ActualWidth, (int)root.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
-                rtb.Render(root);
-                var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
-                enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
-                using var fs = File.Create(Path.Combine(shots, name + ".png"));
-                enc.Save(fs);
+                Snap(w, Path.Combine(shots, name + ".png"));
             }
-            Check("screenshots saved", Directory.GetFiles(shots, "*.png").Length == pages.Length);
+            // a second theme, to check live re-coloring
+            Theme.Apply(new ThemeSettings { Primary = "#39FF14", Secondary = "#00FFC8", FrameThickness = 3, Glow = 30 });
+            Check("theme resource changed", Application.Current.Resources["Cyan"] is System.Windows.Media.SolidColorBrush cb
+                && cb.Color == System.Windows.Media.Color.FromRgb(0x39, 0xFF, 0x14));
+            w.NavHome.IsChecked = true;
+            Pump(600);
+            Snap(w, Path.Combine(shots, "10-theme-green.png"));
+            Theme.Apply(new ThemeSettings());
+            Pump(200);
+            Check("screenshots saved", Directory.GetFiles(shots, "*.png").Length == pages.Length + 1);
             w.Close();
         });
 
@@ -332,6 +350,18 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
         Out.AppendLine($"\nRESULT: {_pass} passed, {_fail} failed");
         File.WriteAllText(reportPath, Out.ToString(), new UTF8Encoding(true));
         return _fail;
+    }
+
+    private static void Snap(Window w, string file)
+    {
+        var root = (FrameworkElement)w.Content;
+        var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(
+            (int)root.ActualWidth, (int)root.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+        rtb.Render(root);
+        var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
+        enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));
+        using var fs = File.Create(file);
+        enc.Save(fs);
     }
 
     private static void Pump(int ms)

@@ -41,7 +41,7 @@ public partial class MainWindow : Window
 
         Log.Line += OnLogLine;
         Loaded += OnLoaded;
-        Closing += (_, _) => { _cts?.Cancel(); SaveSettings(); };
+        Closing += (_, _) => { _cts?.Cancel(); _shieldCts?.Cancel(); _findCts?.Cancel(); SaveSettings(); };
         StateChanged += (_, _) =>
         {
             // a borderless maximized window overhangs the screen edges by the resize border
@@ -51,6 +51,7 @@ public partial class MainWindow : Window
         SyncMasters();
         UpdateSelectedCount();
         StatusLeft.Text = IsAdmin() ? "✓ يعمل بصلاحيات المسؤول" : "⚠ بدون صلاحيات المسؤول — بعض الخيارات لن تعمل";
+        InitFeatures();
     }
 
     private static ListCollectionView Grouped(List<CleanItem> items)
@@ -74,6 +75,7 @@ public partial class MainWindow : Window
         ringGlow.BeginAnimation(DropShadowEffect.BlurRadiusProperty, pulse);
 
         RefreshWu();
+        OnLoadedFeatures();
         _ = LoadStartupAsync();
         _ = LoadPrivacyAsync();
     }
@@ -97,6 +99,7 @@ public partial class MainWindow : Window
         var map = new Dictionary<RadioButton, FrameworkElement>
         {
             [NavHome] = PageHome, [NavClean] = PageClean, [NavBrowsers] = PageBrowsers, [NavUpdate] = PageUpdate,
+            [NavShield] = PageShield, [NavFinder] = PageFinder,
             [NavStartup] = PageStartup, [NavPrivacy] = PagePrivacy, [NavLog] = PageLog,
         };
         foreach (var (nav, page) in map)
@@ -125,6 +128,8 @@ public partial class MainWindow : Window
         foreach (var i in AllItems) _settings.Checked[i.Key] = i.IsChecked;
         _settings.RestorePointBeforeSystemChanges = OptRestore.IsChecked == true;
         _settings.AutoCloseBrowsers = OptAutoClose.IsChecked == true;
+        _settings.ShowIntro = OptIntro.IsChecked == true;
+        _settings.AutoScanUsb = OptUsbAuto.IsChecked == true;
         _settings.Save();
     }
 
