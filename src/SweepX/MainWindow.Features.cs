@@ -128,7 +128,7 @@ public partial class MainWindow
     {
         if (!Theme.TryParse(CustomPrimary.Text, out _) || !Theme.TryParse(CustomSecondary.Text, out _))
         {
-            Ask("اكتب اللون بصيغة مثل ‎#00F0FF‎ (ستة أرقام/حروف بعد #).", MessageBoxButton.OK, MessageBoxImage.Information);
+            Ask("اكتب اللون بصيغة ستة أرقام/حروف بعد علامة #\nمثال: 00F0FF#", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         _settings.Theme.Primary = CustomPrimary.Text.Trim().StartsWith("#") ? CustomPrimary.Text.Trim() : "#" + CustomPrimary.Text.Trim();

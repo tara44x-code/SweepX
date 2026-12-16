@@ -71,7 +71,7 @@
             <!-- ═══════════ Title bar ═══════════ -->
             <Grid Grid.Row="0" Background="#0B0B20">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="16,0">
-                    <Image Source="pack://application:,,,/Assets/logo256.png" Width="24" Height="24"/>
+                    <Image Source="pack://application:,,,/Assets/logo256.png" Width="24" Height="24" FlowDirection="LeftToRight"/>
                     <TextBlock FontSize="17" FontWeight="Bold" Margin="10,0,0,0" FlowDirection="LeftToRight" Effect="{DynamicResource GlowSoft}"><Run Text="Sweep" Foreground="{DynamicResource Cyan}"/><Run Text="X" Foreground="{DynamicResource Magenta}"/></TextBlock>
                     <TextBlock Text="  منظّف الحاسبة الذكي" FontSize="13" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
                 </StackPanel>
@@ -92,7 +92,7 @@
                 <Border Background="#0D0D24" BorderBrush="{StaticResource Stroke}" BorderThickness="0,0,1,0" Padding="12,16">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top">
-                            <Border x:Name="SideBanner" Height="112" CornerRadius="12" Margin="0,0,0,10" BorderThickness="1" BorderBrush="{StaticResource Stroke}"
+                            <Border x:Name="SideBanner" FlowDirection="LeftToRight" Height="112" CornerRadius="12" Margin="0,0,0,10" BorderThickness="1" BorderBrush="{StaticResource Stroke}"
                                     Cursor="Hand" MouseLeftButtonUp="SideBanner_Click" ToolTip="SweepX — تطوير: مهند سات لنك">
                                 <Border.Background>
                                     <ImageBrush x:Name="SideBannerBrush" Stretch="UniformToFill" ImageSource="pack://application:,,,/Assets/intro/f29.jpg"/>
@@ -418,7 +418,7 @@
                         <Grid>
                             <StackPanel>
                                 <TextBlock Text="درع الفيروسات" FontSize="24" FontWeight="Bold"/>
-                                <TextBlock Text="يقضي على فيروس الشورتكات والأوتورن ويرجّع ملفاتك المخفية — كل شي يروح للحجر الصحي وما ينحذف نهائياً" FontSize="13" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="يقضي على فيروس الشورتكات والأوتورن ويرجّع ملفاتك المخفية — كل شي يروح للحجر الصحي وما ينحذف نهائياً" FontSize="13" Foreground="{StaticResource TextMuted}" Margin="0,4,290,0" TextWrapping="Wrap"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <Button Style="{StaticResource NeonButton}" Content="فحص الفلاشات" Click="ShieldUsb_Click" Margin="0,0,10,0" Padding="16,8"/>
@@ -657,7 +657,8 @@
                                         <TextBox x:Name="CustomPrimary" Width="96" Margin="8,0,0,0" Padding="6,4" FlowDirection="LeftToRight" Background="{StaticResource Surface2}" Foreground="{StaticResource TextMain}" BorderBrush="{StaticResource Stroke}" CaretBrush="White"/>
                                         <TextBox x:Name="CustomSecondary" Width="96" Margin="8,0,0,0" Padding="6,4" FlowDirection="LeftToRight" Background="{StaticResource Surface2}" Foreground="{StaticResource TextMain}" BorderBrush="{StaticResource Stroke}" CaretBrush="White"/>
                                         <Button Style="{StaticResource NeonButton}" Content="تطبيق" Click="CustomColor_Click" Padding="14,4" FontSize="13" Margin="8,0,0,0"/>
-                                        <TextBlock Text="مثال: #00F0FF" FontSize="12" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                        <TextBlock Text="مثال:" FontSize="12" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="10,0,4,0"/>
+                                        <TextBlock Text="#00F0FF" FlowDirection="LeftToRight" FontSize="12" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
                                     </StackPanel>
 
                                     <CheckBox x:Name="OptFrame" Style="{StaticResource NeonSwitch}" Margin="0,0,0,10" Click="ThemeControl_Changed">
@@ -714,7 +715,7 @@
                                         <ColumnDefinition Width="260"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border CornerRadius="0,14,14,0" Height="146">
+                                    <Border CornerRadius="0,14,14,0" Height="146" FlowDirection="LeftToRight">
                                         <Border.Background>
                                             <ImageBrush x:Name="AboutBrush" Stretch="UniformToFill" ImageSource="pack://application:,,,/Assets/intro/f29.jpg"/>
                                         </Border.Background>
