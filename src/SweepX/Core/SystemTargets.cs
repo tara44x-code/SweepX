@@ -127,13 +127,8 @@ public static class SystemTargets
 
         // ───────── Traces ─────────
         yield return new FileCleanItem("trace.recent", GroupTraces, "الملفات المفتوحة مؤخراً",
-            "قائمة Recent وقوائم الانتقال (Jump Lists)",
-            rules: () => new[]
-            {
-                new PathRule(Path.Combine(Roaming, @"Microsoft\Windows\Recent"), "*.lnk", false),
-                new PathRule(Path.Combine(Roaming, @"Microsoft\Windows\Recent\AutomaticDestinations"), "*", false),
-                new PathRule(Path.Combine(Roaming, @"Microsoft\Windows\Recent\CustomDestinations"), "*", false),
-            });
+            "قائمة العناصر الأخيرة — العناصر المثبّتة بشريط المهام ما تنمسح",
+            rules: () => new[] { new PathRule(Path.Combine(Roaming, @"Microsoft\Windows\Recent"), "*.lnk", false) });
 
         yield return new ActionCleanItem("trace.mru", GroupTraces, "سجل بحث المستكشف والتشغيل",
             "عمليات البحث في مستكشف الملفات، سجل Run، والمسارات المكتوبة",

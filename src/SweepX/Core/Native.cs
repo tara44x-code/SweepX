@@ -25,14 +25,32 @@ internal static class Native
     [DllImport("dnsapi.dll", EntryPoint = "DnsFlushResolverCache")]
     public static extern uint DnsFlushResolverCache();
 
-    public static (long Bytes, int Count) QueryRecycleBin()
+    /// <summary>Shell APIs are safest on an STA thread.</summary>
+    private static T Sta<T>(Func<T> f)
+    {
+        T result = default!;
+        Exception? error = null;
+        var t = new Thread(() => { try { result = f(); } catch (Exception ex) { error = ex; } });
+        t.SetApartmentState(ApartmentState.STA);
+        t.IsBackground = true;
+        t.Start();
+        t.Join();
+        if (error != null) throw error;
+        return result;
+    }
+
+    public static (long Bytes, int Count) QueryRecycleBin() => Sta(QueryRecycleBinCore);
+
+    public static bool EmptyRecycleBin() => Sta(EmptyRecycleBinCore);
+
+    private static (long Bytes, int Count) QueryRecycleBinCore()
     {
         var info = new SHQUERYRBINFO { cbSize = Marshal.SizeOf<SHQUERYRBINFO>() };
         int hr = SHQueryRecycleBin(null, ref info);
         return hr == 0 ? (info.i64Size, (int)Math.Min(int.MaxValue, info.i64NumItems)) : (0, 0);
     }
 
-    public static bool EmptyRecycleBin()
+    private static bool EmptyRecycleBinCore()
     {
         int hr = SHEmptyRecycleBin(IntPtr.Zero, null, SHERB_NOCONFIRMATION | SHERB_NOPROGRESSUI | SHERB_NOSOUND);
         // S_OK, or E_UNEXPECTED (0x8000FFFF) when already empty

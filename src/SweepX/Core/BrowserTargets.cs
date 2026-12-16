@@ -196,7 +196,7 @@ public static class BrowserTargets
     private static CleanItem FirefoxHistoryItem(BrowserDef b, string key, string title, string desc)
     {
         IEnumerable<string> extraFiles() => FirefoxProfiles(b.RoamingOrUserData)
-            .SelectMany(p => new[] { "formhistory.sqlite", "formhistory.sqlite-wal", "formhistory.sqlite-shm", "sessionstore.jsonlz4" }
+            .SelectMany(p => new[] { "formhistory.sqlite", "formhistory.sqlite-wal", "formhistory.sqlite-shm" }
             .Select(n => Path.Combine(p, n)));
 
         return new ActionCleanItem(key, b.Name, title, desc + " (الإشارات المرجعية تبقى)",
