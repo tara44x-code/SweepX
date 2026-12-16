@@ -50,11 +50,20 @@ public static class WindowsUpdateControl
     public static List<string> Disable()
     {
         var log = new List<string>();
-        foreach (var (name, _, _) in Svcs)
+        // the "healing" services go first: WaaSMedic/Orchestrator re-enable wuauserv if they are still alive
+        foreach (var (name, _, _) in Svcs.Reverse())
         {
             if (!Services.Exists(name)) continue;
+            Services.SetStartType(name, 4);
             if (Services.IsRunning(name)) Services.Stop(name);
-            log.Add(Services.SetStartType(name, 4) ? $"✓ أُوقفت الخدمة {name}" : $"✗ تعذّر إيقاف {name}");
+            log.Add(Services.GetStartType(name) == 4 ? $"✓ أُوقفت الخدمة {name}" : $"✗ تعذّر إيقاف {name}");
+        }
+        // verify: if anything switched wuauserv back on meanwhile, stop it again
+        for (int i = 0; i < 5 && (Services.GetStartType("wuauserv") != 4 || Services.IsRunning("wuauserv")); i++)
+        {
+            Services.SetStartType("wuauserv", 4);
+            Services.Stop("wuauserv");
+            Thread.Sleep(1000);
         }
 
         try
