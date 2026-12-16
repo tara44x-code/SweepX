@@ -51,7 +51,7 @@ public static class WindowsUpdateControl
     {
         var log = new List<string>();
         // the "healing" services go first: WaaSMedic/Orchestrator re-enable wuauserv if they are still alive
-        foreach (var (name, _, _) in Svcs.Reverse())
+        foreach (var (name, _, _) in Svcs.AsEnumerable().Reverse())
         {
             if (!Services.Exists(name)) continue;
             Services.SetStartType(name, 4);
