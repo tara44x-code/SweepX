@@ -293,7 +293,7 @@ public partial class MainWindow : Window
         HomeStatus.Text = summary;
         StatLast.Text = Fmt.Ui(report.FreedBytes);
         StatLastSub.Text = $"{DateTime.Now:yyyy/MM/dd HH:mm} — {report.Deleted} عنصر";
-        StatFound.Text = "0 B";
+        StatFound.Text = Fmt.Ui(0);
         StatFoundSub.Text = "الجهاز نظيف ✨";
         BigText.Text = "✨ نظيف";
         BigSub.Text = Fmt.Ui(report.FreedBytes) + " تحررت";

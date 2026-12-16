@@ -40,6 +40,7 @@ public static class SelfTest
             Check("Fmt 0", Fmt.Bytes(0) == "0 B");
             Check("Fmt 1536", Fmt.Bytes(1536) == "1.5 KB", Fmt.Bytes(1536));
             Check("Fmt 1GB", Fmt.Bytes(1L << 30) == "1 GB", Fmt.Bytes(1L << 30));
+            Check("Ui 1.5 MB arabic", Fmt.Ui(1536L * 1024) == "1.5 ميغابايت", Fmt.Ui(1536L * 1024));
         });
 
         Section("Root guard", () =>

@@ -40,8 +40,16 @@ public static class Fmt
         return i == 0 ? $"{b} {u[0]}" : $"{v:0.##} {u[i]}";
     }
 
-    /// <summary>Size for display inside right-to-left Arabic text (keeps "1.5 GB" in order).</summary>
-    public static string Ui(long b) => "\u202A" + Bytes(b) + "\u202C";
+    /// <summary>Size with Arabic units, so it reads correctly inside right-to-left text.</summary>
+    public static string Ui(long b)
+    {
+        if (b < 0) b = 0;
+        string[] u = { "بايت", "كيلوبايت", "ميغابايت", "غيغابايت", "تيرابايت" };
+        double v = b;
+        int i = 0;
+        while (v >= 1024 && i < u.Length - 1) { v /= 1024; i++; }
+        return i == 0 ? $"{b} {u[0]}" : $"{v:0.##} {u[i]}";
+    }
 }
 
 public static class Shell

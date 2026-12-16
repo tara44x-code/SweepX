@@ -175,7 +175,7 @@
                                 <Border Style="{StaticResource Card}" Margin="0,0,0,10" Effect="{StaticResource GlowSoft}">
                                     <StackPanel>
                                         <TextBlock Text="المساحة القابلة للتحرير" FontSize="13" Foreground="{StaticResource TextMuted}"/>
-                                        <TextBlock x:Name="StatFound" Text="—" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Cyan}" Effect="{StaticResource GlowCyan}" Margin="0,4,0,0" FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                                        <TextBlock x:Name="StatFound" Text="—" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Cyan}" Effect="{StaticResource GlowCyan}" Margin="0,4,0,0"/>
                                         <TextBlock x:Name="StatFoundSub" Text="لم يتم الفحص بعد" FontSize="12" Foreground="{StaticResource TextMuted}"/>
                                     </StackPanel>
                                 </Border>
