@@ -198,6 +198,32 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
             var list = StartupManager.List();
             Out.AppendLine($"   startup entries found: {list.Count}");
             Check("startup list readable", list != null);
+
+            // real toggle on a throw-away entry
+            const string runKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+            const string approved = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
+            using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(runKey)) k.SetValue("SweepXSelfTest", "notepad.exe");
+            try
+            {
+                var e = StartupManager.List().FirstOrDefault(x => x.Name == "SweepXSelfTest");
+                Check("test entry listed + enabled", e != null && e.Enabled);
+                if (e != null)
+                {
+                    e.Enabled = false;
+                    using (var a = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(approved))
+                        Check("disabled flag written (03)", !StartupManager.IsEnabledBlob(a?.GetValue("SweepXSelfTest") as byte[]));
+                    Check("re-listed as disabled", StartupManager.List().First(x => x.Name == "SweepXSelfTest").Enabled == false);
+                    e.Enabled = true;
+                    Check("re-enabled", StartupManager.List().First(x => x.Name == "SweepXSelfTest").Enabled);
+                    using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(runKey))
+                        Check("Run entry itself never deleted", k?.GetValue("SweepXSelfTest") != null);
+                }
+            }
+            finally
+            {
+                using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(runKey, true)) k?.DeleteValue("SweepXSelfTest", false);
+                using (var a = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(approved, true)) a?.DeleteValue("SweepXSelfTest", false);
+            }
         });
 
         Section("Real scan of this machine (read-only)", () =>
@@ -239,6 +265,8 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
                 Check("after stop: reported as stopped", off.IsStopped);
                 Check("after stop: UsoSvc disabled", Services.GetStartType("UsoSvc") == 4, Services.GetStartType("UsoSvc").ToString());
                 Check("after stop: wuauserv not running", !Services.IsRunning("wuauserv"));
+                Check("after stop: update tasks found & disabled", WindowsUpdateControl.LastTasks.Found > 0 && WindowsUpdateControl.LastTasks.Changed > 0,
+                    $"changed={WindowsUpdateControl.LastTasks.Changed} found={WindowsUpdateControl.LastTasks.Found}");
 
                 foreach (var l in WindowsUpdateControl.Enable()) Out.AppendLine("   " + l);
                 var on = WindowsUpdateControl.GetStatus();
@@ -260,6 +288,14 @@ INSERT INTO moz_keywords VALUES (1,'k',3);";
                 Pump(300);
             }
             Check("window shown", w.IsVisible);
+
+            // run a real scan through the UI
+            var scan = w.ScanAsync();
+            var limit = DateTime.Now.AddMinutes(3);
+            while (!scan.IsCompleted && DateTime.Now < limit) Pump(200);
+            Check("UI scan completed", scan.IsCompleted && !scan.IsFaulted, scan.Exception?.ToString());
+            Check("UI shows a total", w.StatFound.Text != "—", w.StatFound.Text);
+            Out.AppendLine($"   UI status: {w.HomeStatus.Text}");
             Check("system list populated", w.SysList.Items.Count > 10, w.SysList.Items.Count.ToString());
             Check("home page visible at end", w.PageHome.Visibility == Visibility.Visible);
 

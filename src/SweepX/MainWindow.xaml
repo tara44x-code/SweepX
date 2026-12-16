@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SweepX" Width="1140" Height="740" MinWidth="980" MinHeight="640"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
-        Background="{StaticResource Bg}" FlowDirection="RightToLeft"
+        Background="{StaticResource Bg}" Foreground="{StaticResource TextMain}" FlowDirection="RightToLeft"
         Icon="pack://application:,,,/Assets/SweepX.ico"
         FontFamily="Segoe UI" TextOptions.TextFormattingMode="Display">
 
@@ -60,7 +60,7 @@
         </GroupStyle>
     </Window.Resources>
 
-    <Border BorderBrush="#33335E" BorderThickness="1">
+    <Border BorderBrush="#33335E" BorderThickness="1" Background="{StaticResource Bg}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="44"/>
@@ -72,8 +72,7 @@
             <Grid Grid.Row="0" Background="#0B0B20">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
                     <Image Source="pack://application:,,,/Assets/logo256.png" Width="24" Height="24"/>
-                    <TextBlock Text="Sweep" FontSize="17" FontWeight="Bold" Margin="10,0,0,0" FlowDirection="LeftToRight" Foreground="{StaticResource Cyan}" Effect="{StaticResource GlowCyan}"/>
-                    <TextBlock Text="X" FontSize="17" FontWeight="Bold" FlowDirection="LeftToRight" Foreground="{StaticResource Magenta}" Effect="{StaticResource GlowMagenta}"/>
+                    <TextBlock FontSize="17" FontWeight="Bold" Margin="10,0,0,0" FlowDirection="LeftToRight" Effect="{StaticResource GlowSoft}"><Run Text="Sweep" Foreground="{StaticResource Cyan}"/><Run Text="X" Foreground="{StaticResource Magenta}"/></TextBlock>
                     <TextBlock Text="  منظّف الحاسبة الذكي" FontSize="13" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" FlowDirection="LeftToRight" Margin="0,0,6,0">
@@ -321,7 +320,7 @@
                                 <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#FFB3C4"
                                            Text="⚠ إيقاف التحديثات يوقف معه تحديثات الحماية. ننصح تشغّلها مرة كل شهر أو شهرين، تخلّي الجهاز يتحدث، وترجع توقفها."/>
                             </Border>
-                            <TextBox x:Name="WuLog" Grid.Row="1" Margin="0,10,0,0" IsReadOnly="True" Background="{StaticResource Surface}" Foreground="{StaticResource TextMain}"
+                            <TextBox x:Name="WuLog" Text="سجل العمليات يظهر هنا..." Grid.Row="1" Margin="0,10,0,0" IsReadOnly="True" Background="{StaticResource Surface}" Foreground="{StaticResource TextMain}"
                                      BorderBrush="{StaticResource Stroke}" FontFamily="Consolas, Segoe UI" FontSize="13" Padding="10" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
                         </Grid>
                     </Grid>

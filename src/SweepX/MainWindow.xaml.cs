@@ -186,7 +186,7 @@ public partial class MainWindow : Window
         await ScanAsync();
     }
 
-    private async Task ScanAsync()
+    internal async Task ScanAsync()
     {
         var items = AllItems.Where(i => i.IsChecked).ToList();
         foreach (var i in AllItems.Where(i => !i.IsChecked)) i.ResetResult();

@@ -18,7 +18,7 @@ public static class SystemTargets
     {
         // ───────── System ─────────
         yield return new FileCleanItem("sys.usertemp", GroupSystem, "الملفات المؤقتة للمستخدم",
-            "مجلد %TEMP% — بقايا البرامج والتنصيبات",
+            "مجلد Temp الخاص بك — بقايا البرامج والتنصيبات",
             rules: () => new[] { new PathRule(Path.GetTempPath()) });
 
         yield return new FileCleanItem("sys.wintemp", GroupSystem, "ملفات Windows المؤقتة",
@@ -36,7 +36,7 @@ public static class SystemTargets
             });
 
         yield return new FileCleanItem("sys.wucache", GroupSystem, "مخلفات تحديثات Windows",
-            "ملفات التحديث المنزّلة سابقاً (SoftwareDistribution\\Download)",
+            "ملفات التحديث المنزّلة سابقاً — SoftwareDistribution",
             rules: () => new[] { new PathRule(Path.Combine(Win, "SoftwareDistribution", "Download")) })
         {
             Before = r => { _wuWasRunning = Services.IsRunning("wuauserv"); if (_wuWasRunning) Services.Stop("wuauserv"); },

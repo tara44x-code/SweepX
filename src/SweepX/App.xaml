@@ -35,11 +35,6 @@
 
         <FontFamily x:Key="Icons">Segoe MDL2 Assets</FontFamily>
 
-        <Style TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-        </Style>
-
         <!-- ═══════════ Card ═══════════ -->
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Surface}"/>

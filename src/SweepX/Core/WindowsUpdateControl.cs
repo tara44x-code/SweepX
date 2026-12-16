@@ -75,7 +75,7 @@ public static class WindowsUpdateControl
         catch (Exception ex) { log.Add("✗ سياسة المجموعة: " + ex.Message); }
 
         int tasks = SetTasks(enable: false);
-        log.Add($"✓ عُطّلت {tasks} مهمة مجدولة للتحديث (بعضها محمي من النظام وقد يُتخطّى)");
+        log.Add($"✓ عُطّلت {tasks} من {LastTasks.Found} مهمة مجدولة للتحديث (المحمية من النظام تُتخطّى، والخدمات الموقوفة تمنعها من العمل)");
         log.ForEach(Log.Write);
         return log;
     }
@@ -108,30 +108,40 @@ public static class WindowsUpdateControl
         catch (Exception ex) { log.Add("✗ سياسة المجموعة: " + ex.Message); }
 
         int tasks = SetTasks(enable: true);
-        log.Add($"✓ فُعّلت {tasks} مهمة مجدولة");
+        log.Add($"✓ فُعّلت {tasks} من {LastTasks.Found} مهمة مجدولة");
         Services.Start("wuauserv");
         log.ForEach(Log.Write);
         return log;
     }
 
+    /// <summary>Tasks changed / found by the last Disable or Enable (for the UI and the self-test).</summary>
+    public static (int Changed, int Found) LastTasks { get; private set; }
+
     private static int SetTasks(bool enable)
     {
-        int n = 0;
-        foreach (var folder in TaskFolders)
+        // list every task once, keep only those in the update folders
+        var (code, csv) = Shell.Run(Shell.SystemExe("schtasks.exe"), "/Query /FO CSV /NH", 60_000);
+        var names = new List<string>();
+        _ = code; // schtasks may report access-denied folders yet still list the rest
         {
-            var (code, csv) = Shell.Run(Shell.SystemExe("schtasks.exe"), $"/Query /FO CSV /NH /TN \"{folder}\"", 30_000);
-            if (code != 0) continue;
-            var names = csv.Split('\n')
-                .Select(l => l.Trim())
-                .Where(l => l.StartsWith("\"\\"))
-                .Select(l => l.Substring(1, l.IndexOf('"', 1) - 1))
-                .Distinct();
-            foreach (var tn in names)
+            foreach (var raw in csv.Split('\n'))
             {
-                var (c, _) = Shell.Run(Shell.SystemExe("schtasks.exe"), $"/Change /TN \"{tn}\" {(enable ? "/ENABLE" : "/DISABLE")}", 30_000);
-                if (c == 0) n++;
+                string l = raw.Trim();
+                if (!l.StartsWith("\"\\")) continue;
+                int end = l.IndexOf('"', 1);
+                if (end <= 1) continue;
+                string tn = l.Substring(1, end - 1);
+                if (TaskFolders.Any(f => tn.StartsWith(f, StringComparison.OrdinalIgnoreCase)) && !names.Contains(tn))
+                    names.Add(tn);
             }
         }
+        int n = 0;
+        foreach (var tn in names)
+        {
+            var (c, _) = Shell.Run(Shell.SystemExe("schtasks.exe"), $"/Change /TN \"{tn}\" {(enable ? "/ENABLE" : "/DISABLE")}", 30_000);
+            if (c == 0) n++;
+        }
+        LastTasks = (n, names.Count);
         return n;
     }
 }

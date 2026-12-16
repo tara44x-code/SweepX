@@ -58,7 +58,7 @@ public static class PrivacyControl
     {
         new PrivacyTweak
         {
-            Title = "إيقاف تتبع Windows (Telemetry)",
+            Title = "إيقاف تتبع Windows — Telemetry",
             Description = "يوقف إرسال بيانات الاستخدام لمايكروسوفت وخدمة DiagTrack",
             IsApplied = () => ReadDword(Registry.LocalMachine, DataCollection, "AllowTelemetry") == 0 && Services.GetStartType("DiagTrack") == 4,
             Apply = () =>
