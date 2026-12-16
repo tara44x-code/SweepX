@@ -1,0 +1,69 @@
+name: Build & Self-test
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish src/SweepX/SweepX.csproj -c Release -o out 2>&1 | Tee-Object -FilePath build-log.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-Item out/SweepX.exe | Format-List Name, Length
+
+      - name: Run self-test on real Windows (sandbox + Windows Update round-trip + UI)
+        id: selftest
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          $p = Start-Process -FilePath "out\SweepX.exe" -ArgumentList '--selftest', "$PWD\results\selftest-report.txt", '--wu' -Wait -PassThru
+          Get-Content results\selftest-report.txt -Encoding UTF8
+          "exit code: $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Publish results to ci-results branch
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          if (Test-Path build-log.txt) { Copy-Item build-log.txt results\ }
+          git config user.name "sweepx-ci"
+          git config user.email "sweepx-ci@users.noreply.github.com"
+          git checkout --orphan ci-results
+          git rm -rf --cached . | Out-Null
+          git add -f results
+          git commit -m "CI results for ${{ github.sha }}" | Out-Null
+          git push -f origin ci-results
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: SweepX
+          path: out/SweepX.exe
+
+      - name: Release
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/SweepX.exe
+          body: |
+            ## SweepX ${{ github.ref_name }}
+            حمّل **SweepX.exe** وشغّله مباشرة (يطلب صلاحيات المسؤول). ما يحتاج تنصيب.
+
+            ✅ هذا الإصدار نجح بالفحص التلقائي على Windows حقيقي قبل النشر.
