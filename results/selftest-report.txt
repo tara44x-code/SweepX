@@ -1,0 +1,237 @@
+﻿SweepX self-test  2026-12-17 07:09:48Z  admin=True  os=Microsoft Windows NT 10.0.26100.0
+── Formatting
+PASS  Fmt 0
+PASS  Fmt 1536  -> 1.5 KB
+PASS  Fmt 1GB  -> 1 GB
+PASS  Ui 1.5 MB arabic  -> 1.5 ميغابايت
+── Root guard
+PASS  drive root refused
+PASS  C:\Windows refused
+PASS  System32 refused
+PASS  user profile refused
+PASS  AppData refused
+PASS  Program Files refused
+PASS  Documents refused
+PASS  Windows\Temp allowed
+PASS  sandbox allowed
+── Delete engine + junction safety
+PASS  junction created  -> Junction created for C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\target\link-to-outside <<===>> C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\outside
+PASS  scan counts 5 files (link not followed)  -> count=5
+PASS  scan bytes >= 1000  -> 1004
+PASS  deleted 5  -> deleted=5 skipped=0
+PASS  root folder kept
+PASS  no files left in target
+PASS  empty sub-folders removed
+PASS  file behind junction SURVIVED
+PASS  locked file skipped  -> skipped=1
+PASS  SafeFile refuses C:\Windows\win.ini
+── Chromium browser categories
+PASS  2 profiles detected
+PASS  5 categories
+PASS  passwords default OFF
+PASS  cookies default OFF
+PASS  history default ON
+PASS  Default: cache cleared
+PASS  Default: history cleared
+PASS  Default: PASSWORDS KEPT
+PASS  Default: LOGINS (cookies) KEPT
+PASS  Default: BOOKMARKS KEPT
+PASS  Default: autofill kept
+PASS  Default: settings kept
+PASS  Profile 1: cache cleared
+PASS  Profile 1: history cleared
+PASS  Profile 1: PASSWORDS KEPT
+PASS  Profile 1: LOGINS (cookies) KEPT
+PASS  Profile 1: BOOKMARKS KEPT
+PASS  Profile 1: autofill kept
+PASS  Profile 1: settings kept
+PASS  shader cache cleared
+PASS  cookies removed when chosen
+PASS  passwords removed when chosen
+PASS  bookmarks still kept
+── Firefox history (SQL, keeps bookmarks)
+PASS  count visits = 4
+PASS  cleared 4 visits  -> 4
+PASS  no visits left
+PASS  BOOKMARKED page kept
+PASS  bookmark row kept
+PASS  keyword page kept
+PASS  history-only page removed
+PASS  typed input cleared
+PASS  orphan origin removed
+PASS  visit counts reset
+── Startup flags (Task Manager format)
+PASS  missing = enabled
+PASS  02 = enabled
+PASS  03 = disabled
+PASS  blob is 12 bytes
+   startup entries found: 3
+PASS  startup list readable
+PASS  test entry listed + enabled
+PASS  disabled flag written (03)
+PASS  re-listed as disabled
+PASS  re-enabled
+PASS  Run entry itself never deleted
+── Real scan of this machine (read-only)
+   browsers installed: Google Chrome, Microsoft Edge
+PASS  unique item keys
+   sys.usertemp                 380.21 ميغابايت • 65 عنصر
+PASS  scan ok: sys.usertemp
+   sys.wintemp                  2.21 كيلوبايت • 6 عنصر
+PASS  scan ok: sys.wintemp
+   sys.recycle                  نظيف ✓
+PASS  scan ok: sys.recycle
+   sys.wucache                  نظيف ✓
+PASS  scan ok: sys.wucache
+   sys.delivery                 نظيف ✓
+PASS  scan ok: sys.delivery
+   sys.wer                      نظيف ✓
+PASS  scan ok: sys.wer
+   sys.dumps                    نظيف ✓
+PASS  scan ok: sys.dumps
+   sys.logs                     66.51 ميغابايت • 2 عنصر
+PASS  scan ok: sys.logs
+   sys.thumbs                   1.01 ميغابايت • 15 عنصر
+PASS  scan ok: sys.thumbs
+   sys.prefetch                 نظيف ✓
+PASS  scan ok: sys.prefetch
+   app.shader                   80 كيلوبايت • 2 عنصر
+PASS  scan ok: app.shader
+   app.discord                  نظيف ✓
+PASS  scan ok: app.discord
+   app.spotify                  نظيف ✓
+PASS  scan ok: app.spotify
+   app.steam                    نظيف ✓
+PASS  scan ok: app.steam
+   trace.recent                 نظيف ✓
+PASS  scan ok: trace.recent
+   trace.mru                    نظيف ✓
+PASS  scan ok: trace.mru
+   trace.dns                    نظيف ✓
+PASS  scan ok: trace.dns
+   trace.clipboard              نظيف ✓
+PASS  scan ok: trace.clipboard
+   br.chrome.cache              نظيف ✓
+PASS  scan ok: br.chrome.cache
+   br.chrome.history            نظيف ✓
+PASS  scan ok: br.chrome.history
+   br.chrome.cookies            نظيف ✓
+PASS  scan ok: br.chrome.cookies
+   br.chrome.passwords          نظيف ✓
+PASS  scan ok: br.chrome.passwords
+   br.chrome.autofill           نظيف ✓
+PASS  scan ok: br.chrome.autofill
+   br.edge.cache                544.5 كيلوبايت • 9 عنصر
+PASS  scan ok: br.edge.cache
+   br.edge.history              272 كيلوبايت • 4 عنصر
+PASS  scan ok: br.edge.history
+   br.edge.cookies              نظيف ✓
+PASS  scan ok: br.edge.cookies
+   br.edge.passwords            نظيف ✓
+PASS  scan ok: br.edge.passwords
+   br.edge.autofill             نظيف ✓
+PASS  scan ok: br.edge.autofill
+── Privacy tweaks readable
+PASS  5 privacy tweaks
+── Windows Update status
+   before: start=3 policy=False
+PASS  status readable
+── Windows Update full stop / restore round-trip
+   ✓ أُوقفت الخدمة WaaSMedicSvc
+   ✓ أُوقفت الخدمة UsoSvc
+   ✓ أُوقفت الخدمة wuauserv
+   ✓ تم ضبط سياسة المجموعة لمنع التحديث التلقائي
+   ✓ عُطّلت 5 من 11 مهمة مجدولة للتحديث (المحمية من النظام تُتخطّى، والخدمات الموقوفة تمنعها من العمل)
+PASS  after stop: service disabled  -> start=4
+PASS  after stop: policy set
+PASS  after stop: reported as stopped
+PASS  after stop: UsoSvc disabled  -> 4
+PASS  after stop: wuauserv not running
+PASS  after stop: update tasks found & disabled  -> changed=5 found=11
+   ✓ أُعيدت الخدمة wuauserv
+   ✓ أُعيدت الخدمة UsoSvc
+   ✓ أُعيدت الخدمة WaaSMedicSvc
+   ✓ أُزيلت قيود سياسة المجموعة
+   ✓ فُعّلت 7 من 11 مهمة مجدولة
+PASS  after restore: service manual (3)  -> start=3
+PASS  after restore: policy removed
+PASS  after restore: not stopped
+PASS  after restore: UsoSvc auto (2)  -> 2
+── Virus shield: command heuristics
+PASS  wscript+vbs flagged
+PASS  powershell -enc flagged
+PASS  mshta flagged
+PASS  cmd /c flagged
+PASS  Chrome NOT flagged
+PASS  OneDrive NOT flagged
+PASS  Discord NOT flagged
+PASS  json path NOT flagged
+── Virus shield: fake infected USB (shortcut virus)
+   found: Autorun C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\FAKE-USB\autorun.inf — يشغّل برنامج تلقائياً عند فتح القرص
+   found: ShortcutVirus C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\FAKE-USB\Photos.lnk — اختصار بدل مجلدك المخفي — يشغّل wscript
+   found: Script C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\FAKE-USB\x.vbs — سكربت مخفي — أسلوب فيروسات الفلاشات
+   found: HiddenItem C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\FAKE-USB\Photos — غالباً خفاه الفيروس — راح يرجع يبين
+PASS  4 threats found  -> 4
+PASS  autorun.inf detected
+PASS  fake Photos.lnk detected
+PASS  hidden x.vbs detected
+PASS  hidden Photos folder to unhide
+PASS  Readme.lnk (notepad) NOT flagged
+PASS  Thumbs.db NOT flagged
+PASS  family.txt NOT flagged separately
+PASS  all fixed  -> ✓ تمت المعالجة | ✓ تمت المعالجة | ✓ تمت المعالجة | ✓ تمت المعالجة
+PASS  Photos folder visible again
+PASS  YOUR FILE SURVIVED (family.txt)
+PASS  fake shortcut removed
+PASS  virus script removed
+PASS  autorun.inf removed
+PASS  normal files untouched
+PASS  3 files kept in quarantine  -> 3
+PASS  quarantine index written
+PASS  vaccinate
+PASS  clean after fix + vaccine  -> 
+PASS  virus can't write autorun.inf anymore
+── Virus shield: system scan + AutoRun policy
+   system findings on this machine: 0
+PASS  system scan ran
+PASS  csv parser
+PASS  AutoRun disabled
+PASS  AutoRun restored
+── Virus shield: Windows Defender engine
+   MpCmdRun: C:\ProgramData\Microsoft\Windows Defender\Platform\CurrentVersion\MpCmdRun.exe
+   Scan starting...
+   Scan finished.
+   Scanning C:\Users\runneradmin\AppData\Local\Temp\SweepX-selftest-dac3c080\defender-scan found no threats.
+PASS  Defender custom scan: clean folder => code 0  -> 0
+── File finder: text inside documents
+PASS  docx: Arabic phrase split over runs + diacritics + hamza  -> contract.docx
+PASS  snippet marks the match  -> هذا «عَقدُ الإيجار» للشقة رقم 12 Tenant: Mohanad
+PASS  lock file ~$ ignored
+PASS  unsupported type ignored
+PASS  strict mode: no hamza-folding
+PASS  xlsx shared string
+PASS  xlsx numeric cell
+PASS  xlsx inline string
+PASS  pptx slide (مرحبا without tanween)
+PASS  case-insensitive in txt + docx  -> notes.txt,contract.docx
+PASS  Windows-1256 Arabic text file
+PASS  old binary .doc
+PASS  file-name match
+PASS  no false hits
+PASS  searched inside Arabic-named sub-folders
+── Intro animation (GIF frames)
+PASS  30 intro frames embedded
+PASS  splash shown
+── User interface loads
+PASS  window shown
+PASS  UI scan completed
+PASS  UI shows a total  -> 448.61 ميغابايت
+   UI status: اكتمل الفحص: 448.61 ميغابايت قابلة للتنظيف
+PASS  UI item has scan result  -> 380.22 ميغابايت • 81 عنصر
+PASS  system list populated  -> 18
+PASS  home page visible at end
+PASS  UI finder found the docx  -> 1
+PASS  theme resource changed
+PASS  screenshots saved
+
+RESULT: 166 passed, 0 failed

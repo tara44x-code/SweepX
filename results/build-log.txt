@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored D:\a\SweepX\SweepX\src\SweepX\SweepX.csproj (in 9.53 sec).
+  SweepX -> D:\a\SweepX\SweepX\src\SweepX\bin\Release\net8.0-windows\win-x64\SweepX.dll
+  SweepX -> D:\a\SweepX\SweepX\out\
